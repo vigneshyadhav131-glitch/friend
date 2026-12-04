@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b14">
+<title>Hey, It’s Your Day!</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Poppins:wght@300;400;500;600;700&display=swap');
+:root{--red:#ff1744;--blue:#168cff;--ink:#080b14;--glass:rgba(15,20,38,.72)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#050711;color:#fff;font-family:Poppins,system-ui,sans-serif;overflow-x:hidden}
+#scene{position:fixed;inset:0;z-index:-3;background:radial-gradient(ellipse at 50% 75%,#25102a 0,#0a1022 42%,#03050c 100%);overflow:hidden}
+.city{position:absolute;bottom:0;width:100%;height:32%;background:linear-gradient(transparent,#080b16 35%);display:flex;align-items:end;gap:5px;opacity:.8}
+.building{flex:1;background:linear-gradient(90deg,#10172b,#17213b,#080d1b);height:var(--h);position:relative;box-shadow:inset 0 0 18px #000}
+.building:after{content:"";position:absolute;inset:12px 8px;background:repeating-linear-gradient(90deg,transparent 0 12px,#2a8bff55 13px 15px,transparent 16px 27px),repeating-linear-gradient(0deg,transparent 0 17px,#ff174455 18px 20px,transparent 21px 34px);opacity:.45}
+.webs{position:absolute;inset:0;opacity:.28;background-image:linear-gradient(30deg,transparent 49.7%,#8ebeff 50%,transparent 50.3%),linear-gradient(150deg,transparent 49.7%,#8ebeff 50%,transparent 50.3%),radial-gradient(circle at 50% 0,transparent 0 24%,#8ebeff 24.2% 24.4%,transparent 24.6% 49%,#8ebeff 49.2% 49.4%,transparent 49.6%);background-size:240px 240px;background-position:center top}
+.stars{position:absolute;inset:0;background-image:radial-gradient(2px 2px at 20% 30%,#fff,transparent),radial-gradient(1px 1px at 70% 20%,#fff,transparent),radial-gradient(2px 2px at 80% 65%,#ff476e,transparent),radial-gradient(1px 1px at 35% 75%,#58aaff,transparent);background-size:230px 190px;animation:twinkle 4s infinite alternate}
+@keyframes twinkle{to{opacity:.35;transform:translateY(-8px)}}
+.spider{position:fixed;top:-100px;left:8%;font-size:45px;filter:drop-shadow(0 0 15px var(--red));animation:swing 8s ease-in-out infinite;transform-origin:top center;z-index:-1}
+@keyframes swing{0%,100%{transform:translate(0,0) rotate(-18deg)}50%{transform:translate(120px,70vh) rotate(22deg)}}
+header{min-height:100vh;display:grid;place-items:center;text-align:center;padding:30px 18px;position:relative}
+.hero{max-width:850px;position:relative}
+.eyebrow{font:600 12px Orbitron;letter-spacing:5px;color:#91caff;text-transform:uppercase}
+h1{font:900 clamp(38px,9vw,88px)/1.05 Orbitron;margin:18px 0;text-transform:uppercase;text-shadow:0 0 12px #ff1744,0 0 35px #ff174488,5px 5px 0 #0757a8}
+h1 span{color:#ff315c}
+.hero p{color:#c8d5ed;letter-spacing:1px}
+.btn{border:1px solid #ff476b;background:linear-gradient(120deg,#a9002b,#ff1744);color:white;border-radius:30px;padding:13px 25px;font-weight:700;letter-spacing:1px;box-shadow:0 0 25px #ff174477;cursor:pointer;margin:8px;transition:.25s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 0 35px #ff1744}
+.btn.secondary{background:linear-gradient(120deg,#064d9e,#168cff);border-color:#63b6ff;box-shadow:0 0 25px #168cff66}
+.panel{width:min(92vw,540px);margin:22px auto;padding:26px 22px;border:1px solid #ff416a88;border-radius:22px;background:linear-gradient(145deg,rgba(48,17,44,.82),rgba(9,22,48,.84));box-shadow:0 0 35px #ff174433,inset 0 0 25px #168cff22;backdrop-filter:blur(12px)}
+.timer{font:700 clamp(28px,8vw,48px) Orbitron;color:#fff;text-shadow:0 0 16px #ff1744;letter-spacing:3px;margin:12px 0}
+.small{font-size:11px;color:#d3c8d7}
+section{padding:80px 18px;min-height:70vh;display:grid;place-items:center;text-align:center}
+h2{font:700 clamp(25px,6vw,44px) Orbitron;text-shadow:0 0 18px #ff1744;margin:0 0 15px}
+.card{max-width:640px;padding:32px 25px;border-radius:24px;background:var(--glass);border:1px solid #ff477577;box-shadow:0 0 40px #ff174433;backdrop-filter:blur(12px);transform-style:preserve-3d}
+.script{font-size:clamp(28px,7vw,48px);font-weight:700;color:#ff8da6;text-shadow:0 0 16px #ff1744}
+.memories{display:grid;gap:12px;max-width:650px;width:100%;margin:20px auto}
+.memory{padding:17px;border-radius:15px;background:linear-gradient(100deg,#4a183d99,#12345b99);border:1px solid #8b91d955;color:#f7eaf1;animation:rise .7s both}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+#final{min-height:100vh}
+.hidden{display:none!important}
+input{width:min(80vw,260px);padding:13px;border-radius:12px;border:1px solid #ff4775;background:#080d1b;color:#fff;text-align:center;font-size:18px;letter-spacing:5px;outline:none}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#17233b;border:1px solid #ff4775;padding:10px 18px;border-radius:20px;display:none;z-index:10}
+footer{padding:30px;text-align:center;color:#91a0ba;font-size:12px}
+#musicBtn{position:fixed;right:16px;top:16px;z-index:25;border:1px solid #75baff;background:linear-gradient(120deg,#073c78,#c60032);color:#fff;border-radius:28px;padding:12px 17px;font:700 12px Orbitron,sans-serif;letter-spacing:1px;box-shadow:0 0 20px #168cff66;cursor:pointer}
+#skipEntrance{position:fixed;right:18px;bottom:24px;z-index:40;display:none;border:1px solid #fff;background:#17233beF;color:#fff;border-radius:24px;padding:12px 20px;font-weight:700;cursor:pointer;box-shadow:0 0 18px #168cff88}
+canvas#particles{position:fixed;inset:0;z-index:-2;pointer-events:none}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important}}
+
+.game-panel{width:min(92vw,540px);margin:18px auto 22px;padding:20px 18px;border:1px solid #ed1c2e88;border-radius:20px;background:linear-gradient(145deg,rgba(5,18,45,.96),rgba(7,31,61,.92));box-shadow:0 0 28px #0877d144}
+.game-kicker{font:700 10px Orbitron;letter-spacing:3px;color:#9bcfff}
+.game-title{font:800 clamp(18px,4vw,25px) Orbitron;color:#fff;margin:8px 0;text-shadow:0 0 12px #0877d1}
+.game-copy,.game-hint{font-size:12px;color:#c8d8ee}
+.game-score{font:700 13px Orbitron;color:#ff8796;margin:12px}
+.game-arena{height:190px;position:relative;overflow:hidden;border:1px solid #398bd0aa;border-radius:15px;background:radial-gradient(circle at 50% 50%,#153c65,#07152e 72%);display:grid;place-items:center}
+.game-arena:before{content:"";position:absolute;inset:0;opacity:.24;background-image:linear-gradient(30deg,transparent 49.5%,#9bcfff 50%,transparent 50.5%),linear-gradient(150deg,transparent 49.5%,#9bcfff 50%,transparent 50.5%);background-size:70px 70px}
+.game-intro,.game-won{position:absolute;z-index:2;font:700 12px Orbitron;text-align:center;line-height:1.8;color:#fff;text-shadow:0 0 12px #168cff}
+.game-won span{font:500 11px Poppins;color:#b9d9ff}
+.game-start{position:relative;z-index:3;border:1px solid #ff6475;border-radius:24px;padding:11px 20px;background:linear-gradient(120deg,#b50920,#ed1c2e);color:#fff;font:700 11px Orbitron;cursor:pointer}
+.target-spider{position:absolute;z-index:4;border:0;background:transparent;font-size:39px;filter:drop-shadow(0 0 10px #ff315c);cursor:pointer;touch-action:manipulation;animation:spiderPop .18s ease-out}
+@keyframes spiderPop{from{transform:scale(.4)}to{transform:scale(1)}}
+.game-hint{margin-top:10px;min-height:18px}
+
+
+@keyframes heroFloat{0%,100%{transform:translate(-50%,0) rotate(-5deg)}50%{transform:translate(-50%,-12px) rotate(5deg)}}
+.cake-cut{animation:cakeCut .9s ease-in-out forwards}
+@keyframes cakeCut{0%{transform:translateX(-50%) rotateY(0) scale(1)}50%{transform:translateX(-50%) rotateY(22deg) scale(1.03)}100%{transform:translateX(-50%) rotateY(0) scale(.96)}}
+
+</style>
+
+<style>
+/* Cinematic Spider-Man reference theme */
+:root{--red:#ed1c2e;--blue:#0877d1;--ink:#050b1d;--glass:rgba(5,13,34,.82)}
+body{background:#030817}
+#scene{background:radial-gradient(ellipse at 72% 40%,#164c79 0,#101c3c 38%,#030714 82%)}
+.webs{opacity:.17;background-size:300px 300px}
+.city{height:38%;opacity:.95;background:linear-gradient(transparent,#030817 30%)}
+.building{background:linear-gradient(90deg,#071329,#102c4b,#050b19)}
+.building:after{background:repeating-linear-gradient(90deg,transparent 0 12px,#36aaff55 13px 15px,transparent 16px 27px),repeating-linear-gradient(0deg,transparent 0 17px,#e51d3b44 18px 20px,transparent 21px 34px)}
+.spider{filter:drop-shadow(0 0 18px #ed1c2e)}
+.hero{width:min(1180px,100%);min-height:650px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;padding:42px clamp(20px,6vw,82px);border:1px solid #3188c866;border-radius:18px;overflow:hidden;background:linear-gradient(90deg,rgba(2,8,25,.96) 0%,rgba(3,13,34,.88) 34%,rgba(3,12,29,.25) 70%,rgba(3,8,20,.45) 100%),url('spiderman-hero.png') center/cover no-repeat;box-shadow:0 25px 90px #000a,inset 0 0 80px #0b5a9b33}
+.hero:before{content:"FRIEND";font:900 17px Orbitron;letter-spacing:-1px;color:white;background:#e51d2a;padding:7px 10px;position:absolute;top:30px;left:clamp(20px,6vw,82px);box-shadow:0 0 18px #e51d2a77}
+.hero .eyebrow{margin-top:40px;color:#9bcfff;letter-spacing:4px}
+h1{font-size:clamp(48px,10vw,112px);line-height:.92;letter-spacing:-4px;text-shadow:0 5px 0 #071c3b,0 0 25px #178bff66,4px 4px 0 #e51d2a;margin:22px 0}
+h1 span{color:#fff}
+.hero p{max-width:350px;color:#d6e7ff;font-size:15px}
+.panel{background:linear-gradient(145deg,rgba(5,18,45,.94),rgba(7,31,61,.88));border:1px solid #278be0aa;box-shadow:0 0 35px #0877d144,inset 0 0 25px #e51d2a18;backdrop-filter:blur(12px)}
+.timer{color:#fff;text-shadow:0 0 16px #168cff,0 0 28px #ed1c2e66}
+.btn{border:1px solid #ff5360;background:linear-gradient(120deg,#b50920,#ed1c2e);box-shadow:0 0 25px #ed1c2e55}
+.btn:hover{box-shadow:0 0 35px #ed1c2e}
+.btn.secondary{background:linear-gradient(120deg,#064b91,#0877d1);border-color:#55b8ff;box-shadow:0 0 25px #0877d155}
+.card{background:linear-gradient(145deg,rgba(3,13,34,.94),rgba(8,31,59,.92));border:1px solid #278be088;box-shadow:0 0 40px #0877d133}
+.script{color:#ff6576;text-shadow:0 0 16px #ed1c2e}
+h2{text-shadow:0 0 18px #0877d1}
+.memory{background:linear-gradient(100deg,#152d51dd,#351729dd);border:1px solid #4b9bda66;color:#f3f7ff}
+input{border:1px solid #278be0;background:#050d20}
+#toast{background:#0b1c38;border:1px solid #278be0}
+.poster-rail{position:absolute;right:22px;top:50%;transform:translateY(-50%);display:grid;gap:12px;z-index:2}
+.poster-rail span{width:88px;height:116px;display:grid;place-items:end center;padding:8px 4px;text-align:center;font:700 9px Orbitron;letter-spacing:1px;color:#fff;border:1px solid #6bbaff88;background:linear-gradient(160deg,#e51d2e88,#071a39 48%,#0c64a5);box-shadow:0 8px 20px #0009}
+.poster-rail span:nth-child(2){background:linear-gradient(160deg,#063a70,#e51d2e99)}
+.poster-rail span:nth-child(3){background:linear-gradient(160deg,#102b55,#030817)}
+#skipEntrance{background:#0b1c38;border:1px solid #6bbaff}
+#unlock:disabled{opacity:.45;cursor:not-allowed;filter:grayscale(.5)}
+input:disabled{opacity:.5}
+@media(max-width:700px){
+ .hero{min-height:680px;padding:85px 20px 30px;background-position:58% center}
+ .hero:before{top:22px;left:20px}
+ .hero .eyebrow{font-size:9px;letter-spacing:2px}
+ .hero p{max-width:250px}
+ .poster-rail{right:10px;top:54%;gap:8px}
+ .poster-rail span{width:54px;height:75px;font-size:6px;padding:4px}
+ h1{font-size:clamp(48px,14vw,82px);letter-spacing:-2px}
+ .panel{width:min(100%,440px);padding:20px 14px}
+}
+
+/* Friendship photo gallery + cinematic moments */
+.photo-gallery{width:min(94vw,1050px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:26px auto}
+.photo-card{position:relative;overflow:hidden;border:1px solid #5bb8ff88;border-radius:16px;background:#07152d;box-shadow:0 12px 30px #0008;min-height:150px}
+.photo-card img{display:block;width:100%;height:100%;min-height:180px;max-height:310px;object-fit:cover;transition:transform .6s ease,filter .6s ease}
+.photo-card:hover img{transform:scale(1.06);filter:saturate(1.12)}
+.photo-card figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 10px 10px;background:linear-gradient(transparent,#030817eF);font-size:11px;color:#fff;text-align:left}
+.photo-card:nth-child(3n+1){transform:translateY(10px)}
+.letter-wrap{width:min(92vw,650px);margin:25px auto}
+.letter{display:none;text-align:left;padding:24px;border:1px solid #70baff;border-radius:18px;background:linear-gradient(145deg,#071b37,#260d25);box-shadow:0 0 30px #0877d155;line-height:1.9;color:#edf5ff}
+.letter.open{display:block;animation:rise .8s both}
+.web-arrival{position:relative;display:inline-grid;place-items:center;width:110px;height:110px;margin:12px auto;border-radius:50%;font-size:66px;background:radial-gradient(circle,#1264a8aa,transparent 68%);filter:drop-shadow(0 0 18px #ed1c2e);animation:arrivalSwing 3.2s ease-in-out infinite;transform-origin:top center}
+@keyframes arrivalSwing{0%,100%{transform:rotate(-14deg) translateY(0)}50%{transform:rotate(14deg) translateY(18px)}}
+.fireworks{position:relative;overflow:hidden}
+.firework{position:absolute;width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 12px 5px #ff315c,0 0 25px 12px #168cff;animation:burst 1.5s ease-out forwards;pointer-events:none}
+@keyframes burst{0%{transform:scale(.1);opacity:1}70%{transform:scale(8);opacity:.9}100%{transform:scale(13);opacity:0}}
+@media(max-width:760px){.photo-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.photo-card img{min-height:155px;max-height:250px}.photo-card:nth-child(3n+1){transform:none}}
+@media(max-width:380px){.photo-gallery{grid-template-columns:1fr 1fr}.photo-card img{min-height:135px}}
+
+</style>
+
+</head>
+<body>
+<div id="scene"><div class="webs"></div><div class="stars"></div><div class="city" id="city"></div></div>
+<canvas id="particles"></canvas><div class="spider">🕷️</div>
+<audio id="backgroundAudio" src="background.mp3" preload="auto" loop></audio>
+<button id="musicBtn" type="button" aria-label="Play background music">▶ PLAY MUSIC ♫</button>
+<video id="entranceVideo" class="hidden" playsinline preload="auto" controlslist="nodownload noplaybackrate" disablepictureinpicture></video>
+<button id="skipEntrance" type="button">SKIP VIDEO ↠</button>
+
+<header id="gate">
+ <div class="hero">
+  <div class="hero-character" aria-hidden="true"></div>
+  <div class="poster-rail" aria-hidden="true"><span>SPIDER-MAN</span><span>THE AMAZING</span><span>FRIENDSHIP</span></div>
+  <div class="eyebrow">A special mission • classified with love</div>
+  <h1>HEY, IT’S<br><span>YOUR DAY</span></h1>
+  <p>A little surprise is swinging your way…</p>
+
+  <div class="game-panel" id="webGame">
+    <div class="game-kicker">FRIENDSHIP CHALLENGE</div>
+    <h2 class="game-title">CATCH THE SPIDER WEBS</h2>
+    <p class="game-copy">Tap 10 spiders to earn your early-access password entry.</p>
+    <div class="game-score">CAUGHT: <span id="caughtCount">0</span> / 10</div>
+    <div class="game-arena" id="gameArena" aria-label="Spider catching game">
+      <div class="game-intro" id="gameIntro">Ready for the challenge?</div>
+      <button class="game-start" id="startGame" type="button">START CHALLENGE</button>
+      <button class="target-spider" id="targetSpider" type="button" aria-label="Catch spider" hidden>🕷️</button>
+      <div class="game-won" id="gameWon" hidden>CHALLENGE COMPLETE! 🕸️<br><span>Password entry unlocked.</span></div>
+    </div>
+    <div class="game-hint" id="gameHint">Catch all 10 before the spider swings away!</div>
+  </div>
+
+  <div class="panel">
+   <div class="small">THE BIG REVEAL BEGINS IN</div>
+   <div class="timer" id="countdown">00 : 00 : 00</div>
+   <div class="small" id="gateNote">Your special day is almost here ❤️</div>
+   <button class="btn" id="midnightStart" type="button" style="display:none;margin-top:16px">ENABLE SURPRISE 🕷️</button>
+   <div style="margin-top:18px">
+    <input id="password" type="password" inputmode="numeric" maxlength="4" placeholder="PASSWORD" aria-label="Password" disabled>
+    <div><button class="btn" id="unlock" disabled>UNLOCK THE SURPRISE</button></div>
+    <div class="small" id="passwordHint">Win the web challenge to enable early access.</div>
+   </div>
+  </div>
+  <div class="small">Scroll through the city when the surprise is unlocked</div>
+ </div>
+</header>
+
+<main id="content" class="hidden">
+
+ <section id="missionBriefing" class="mission-panel">
+  <div class="mission-kicker">A SPECIAL FRIENDSHIP MISSION</div>
+  <div class="mission-title">YOUR MISSION STARTS NOW, MOHANA! 🕷️</div>
+  <p style="color:#d5eaff;line-height:1.7">Your friendly neighbourhood Spider-Man has a birthday mission: collect smiles, unlock surprises and celebrate YOU!</p>
+  <button class="btn" id="startMission" type="button">ACCEPT THE MISSION 🕸️</button>
+ </section>
+
+ <section id="birthday">
+  <div class="card">
+   <div class="web-arrival" aria-label="Spider-Man web arrival">🕷️</div>
+   <div class="eyebrow">Your friendly neighbourhood celebration</div>
+   <div class="script">Happy Birthday<br>Thangoo! ❤️</div>
+   <p>Today, the whole city celebrates you.</p>
+   <p>Some people make ordinary days feel extraordinary. You are one of those people. May your life always be full of courage, laughter, kindness and beautiful memories.</p>
+   <p style="color:#ff9db2">With great friendship comes great memories. 🕸️</p>
+   <button class="btn secondary" onclick="document.querySelector('#garden').scrollIntoView({behavior:'smooth'})">ENTER THE MEMORY GARDEN</button>
+  </div>
+ </section>
+
+ <section id="garden">
+  <div style="width:min(92vw,700px)">
+   <div class="eyebrow">A city full of moments</div>
+   <h2>MEMORY GARDEN 🕷️</h2>
+   <p style="color:#c7d5ee">Five little reminders of a friendship worth keeping.</p>
+   <div class="memories">
+    <div class="memory">“Some memories become special because they are made with someone special.” ❤️</div>
+    <div class="memory">“Every little moment with you became a beautiful part of my story.” 🕸️</div>
+    <div class="memory">“Life feels brighter when your memories cross my mind.” ✨</div>
+    <div class="memory">“Among all the memories I have, our friendship is a favourite chapter.” 💙</div>
+    <div class="memory">“If I could relive one moment again, I would choose another day filled with laughter.” 🌹</div>
+   </div>
+   <button class="btn" onclick="document.querySelector('#photoMemories').scrollIntoView({behavior:'smooth'})">ONE LAST SURPRISE</button>
+  </div>
+ </section>
+
+
+
+ <section id="starAndName" class="star-panel">
+  <div class="starfield" id="starfield"></div>
+  <div class="mission-kicker">WRITTEN IN THE STARS</div>
+  <div class="name-3d">MOHANA LAKSHMI</div>
+  <p style="color:#d9eaff;position:relative">Tonight, every star is shining for you ✨</p>
+ </section>
+ <section id="mysteryGift" class="gift-panel">
+  <div class="mission-kicker">A MYSTERY FROM YOUR FRIEND</div><h2>YOU HAVE ONE SECRET GIFT 🎁</h2>
+  <p style="color:#cbdcf2">Tap the gift box to discover what's inside.</p>
+  <div class="gift-box" id="giftBox" role="button" tabindex="0" aria-label="Open mystery gift"><div class="gift-base"></div><div class="gift-ribbon"></div><div class="gift-lid"></div><div class="gift-bow">🎀</div></div>
+  <div class="gift-message" id="giftMessage">Surprise! May every day bring you happiness, confidence, laughter and beautiful memories. Happy Birthday, Mohana Lakshmi! ❤️</div>
+ </section>
+ <section id="webShooter" class="web-panel">
+  <div class="mission-kicker">SPIDER-POWER TRAINING</div><h2>TRY THE WEB SHOOTER! 🕸️</h2>
+  <p style="color:#cbdcf2">Tap Spider-Man to shoot a web and reveal a birthday wish.</p>
+  <div class="web-target" id="webTarget" role="button" tabindex="0" aria-label="Shoot a web">🕷️</div>
+  <div id="webWish" style="min-height:28px;color:#9fd3ff;font-weight:700">WEB SHOTS: 0</div>
+ </section>
+ <section id="photoTimeline" class="timeline-panel">
+  <div class="mission-kicker">A LITTLE JOURNEY THROUGH YOUR PHOTOS</div><h2>YOUR BEAUTIFUL MOMENTS ✨</h2>
+  <p style="color:#cbdcf2">A timeline of smiles, celebrations and memories.</p>
+  <div class="timeline-strip">
+   <img src="photos/memory-1.jpg" alt="Memory 1" loading="lazy"><img src="photos/memory-2.jpg" alt="Memory 2" loading="lazy">
+   <img src="photos/memory-3.jpg" alt="Memory 3" loading="lazy"><img src="photos/memory-4.jpg" alt="Memory 4" loading="lazy">
+   <img src="photos/memory-5.jpg" alt="Memory 5" loading="lazy"><img src="photos/memory-6.jpg" alt="Memory 6" loading="lazy">
+   <img src="photos/memory-7.jpg" alt="Memory 7" loading="lazy"><img src="photos/memory-8.jpg" alt="Memory 8" loading="lazy">
+  </div>
+ </section>
+
+ <section id="photoMemories">
+  <div style="width:min(96vw,1100px)">
+   <div class="eyebrow">Captured moments • kept forever</div>
+   <h2>MOHANA LAKSHMI'S MEMORY WALL ❤️</h2>
+   <p style="color:#c7d5ee;max-width:650px;margin:0 auto">Every photo holds a little moment. Every moment becomes part of a beautiful story.</p>
+   <div class="photo-gallery">
+    <figure class="photo-card"><img src="photos/memory-1.jpg" alt="Mohana Lakshmi memory photo 1" loading="lazy"><figcaption>A smile worth remembering ✨</figcaption></figure>
+    <figure class="photo-card"><img src="photos/memory-2.jpg" alt="Mohana Lakshmi memory photo 2" loading="lazy"><figcaption>Little moments, big memories 💙</figcaption></figure>
+    <figure class="photo-card"><img src="photos/memory-3.jpg" alt="Mohana Lakshmi memory photo 3" loading="lazy"><figcaption>Keep shining, always 🌹</figcaption></figure>
+    <figure class="photo-card"><img src="photos/memory-4.jpg" alt="Mohana Lakshmi memory photo 4" loading="lazy"><figcaption>Beautiful in every frame ❤️</figcaption></figure>
+    <figure class="photo-card"><img src="photos/memory-5.jpg" alt="Mohana Lakshmi memory photo 5" loading="lazy"><figcaption>A moment to treasure 🌸</figcaption></figure>
+    <figure class="photo-card"><img src="photos/memory-6.jpg" alt="Mohana Lakshmi memory photo 6" loading="lazy"><figcaption>Your story, your sparkle ✨</figcaption></figure>
+    <figure class="photo-card"><img src="photos/memory-7.jpg" alt="Mohana Lakshmi memory photo 7" loading="lazy"><figcaption>Always keep that smile 💫</figcaption></figure>
+    <figure class="photo-card"><img src="photos/memory-8.jpg" alt="Mohana Lakshmi memory photo 8" loading="lazy"><figcaption>One more beautiful memory 🕸️</figcaption></figure>
+   </div>
+   <button class="btn secondary" onclick="document.querySelector('#letterSection').scrollIntoView({behavior:'smooth'})">OPEN YOUR SECRET LETTER 💌</button>
+  </div>
+ </section>
+
+ <section id="letterSection">
+  <div class="card letter-wrap">
+   <div class="eyebrow">A message delivered by web</div>
+   <h2>TOP SECRET: FOR MOHANA LAKSHMI 💌</h2>
+   <p style="color:#c7d5ee">Spider-Man has left a little message just for you.</p>
+   <button class="btn" id="openLetter" type="button">UNWRAP THE WEB LETTER 🕸️</button>
+   <div class="letter" id="friendLetter">
+    <p>Dear Mohana Lakshmi,</p>
+    <p>Today is all about celebrating you. I hope this new year of your life brings you happiness, confidence, good health and countless reasons to smile.</p>
+    <p>Thank you for being a lovely part of my memories. No matter how busy life gets or how far our paths travel, I will always wish the very best for you.</p>
+    <p>Keep smiling, keep shining, and never forget how special your presence can make an ordinary day.</p>
+    <p>With warm wishes and friendship,<br><strong>Vignesh ❤️</strong></p>
+   </div>
+  </div>
+ </section>
+
+ <section id="final">
+  <div class="card">
+   <div class="eyebrow">The final swing</div>
+   <h2>FRIENDS. ALWAYS.</h2>
+   <div class="script">No matter how far…</div>
+   <p>Even a superhero needs people who make life meaningful. Thank you for every smile, every conversation and every memory.</p>
+   <p>Like Spider-Man, may you always find the strength to rise, the courage to keep going, and a reason to smile.</p>
+   <div class="script">Happy Birthday! ❤️</div>
+   <p style="color:#9bcaff">— With friendship, Vignesh</p>
+   <button class="btn" onclick="confettiBurst()">SEND A LITTLE LOVE 🕸️</button>
+   <button class="btn secondary" id="fireworksBtn" type="button">LIGHT UP THE CITY 🎆</button>
+   <div id="fireworksMessage" style="margin-top:12px;color:#9bcaff;font:700 13px Orbitron;letter-spacing:2px">HAPPY BIRTHDAY, MOHANA LAKSHMI!</div>
+  </div>
+ </section>
+
+ <section id="cakeScene" class="hidden" style="min-height:100vh;display:none;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:70px 18px 40px;background:radial-gradient(circle at 50% 40%,#153e70 0%,#071329 65%);">
+  <div class="eyebrow">YOUR FRIENDLY NEIGHBOURHOOD SURPRISE</div>
+  <h2 style="font:800 clamp(25px,6vw,42px) Orbitron,sans-serif;color:#fff;text-shadow:0 0 18px #168cff;margin:14px 0">A CAKE FOR THE SUPERSTAR! 🎂</h2>
+  <p style="color:#d6e7ff;max-width:560px">Spider-Man has swung in with one very special birthday surprise.</p>
+  <div class="cake-stage" style="position:relative;width:min(90vw,520px);height:330px;margin:18px auto 10px;perspective:900px;">
+   <div style="position:absolute;left:50%;top:5px;transform:translateX(-50%);font-size:clamp(70px,16vw,110px);filter:drop-shadow(0 0 18px #168cff);animation:heroFloat 3s ease-in-out infinite">🕷️</div>
+   <div class="cake-halves" id="cakeHalves"><div class="cake-half left"></div><div class="cake-half right"></div></div><div style="position:absolute;left:50%;bottom:73px;transform:translateX(-50%);font-size:25px">🕸️ ❤️ 🕸️</div>
+   <div class="candles" style="position:absolute;left:50%;bottom:132px;transform:translateX(-50%);display:flex;gap:25px">
+    <span class="candle" style="font-size:32px">🕯️</span><span class="candle" style="font-size:32px">🕯️</span><span class="candle" style="font-size:32px">🕯️</span>
+   </div>
+   <div style="position:absolute;bottom:0;left:50%;transform:translateX(-50%);font:700 11px Orbitron;color:#9bcaff;letter-spacing:2px">SPIDER-MAN'S BIRTHDAY SPECIAL</div>
+  </div>
+  <button class="btn" id="cutCake" type="button">CUT THE CAKE 🎂</button>
+  <div id="cakeMessage" style="display:none;color:#fff;font:700 18px Orbitron;margin-top:20px;text-shadow:0 0 14px #ff1744">HAPPY BIRTHDAY! 🎉🕷️</div>
+  <p style="color:#b9d9ff;max-width:560px;margin-top:18px">May your next chapter be filled with courage, laughter and unforgettable memories. — Vignesh ❤️</p>
+ </section>
+
+</main>
+<footer>Made with friendship • A little web of unforgettable memories</footer>
+<div id="toast"></div>
+
+<script>
+// Midnight release: 5 December 2026 at 00:00 India Standard Time.
+const RELEASE = new Date('2026-12-05T00:00:00+05:30').getTime();
+const PASSWORD = '7373';
+const $ = id => document.getElementById(id);
+const content = $('content'), gate = $('gate');
+let entranceStarted = false;
+let firstInteractionHandled = false;
+function reveal(preview=false){
+ content.classList.remove('hidden');
+ gate.classList.add('hidden');
+ if(preview) toast('Preview unlocked. The surprise is now visible on this device!');
+ else toast('Midnight mission unlocked. Happy Birthday! ❤️');
+}
+function tick(){
+ const left = RELEASE - Date.now();
+ if(left <= 0){$('countdown').textContent='00 : 00 : 00';$('gateNote').textContent='THE CITY IS YOURS. HAPPY BIRTHDAY!';$('midnightStart').style.display='inline-block';return;}
+ const d=Math.floor(left/86400000),h=Math.floor(left%86400000/3600000),m=Math.floor(left%3600000/60000),s=Math.floor(left%60000/1000);
+ $('countdown').textContent=(d?d+'d ':'')+[h,m,s].map(x=>String(x).padStart(2,'0')).join(' : ');
+}
+$('unlock').addEventListener('click',()=>{if($('password').value===PASSWORD)reveal(true);else toast('That code is not correct. Try again.');});
+$('midnightStart').addEventListener('click',()=>{ if(!entranceStarted) reveal(false); });
+
+$('password').addEventListener('keydown',e=>{if(e.key==='Enter')$('unlock').click();});
+
+// Catch-the-spider mini game: 10 successful taps unlock password preview.
+let caught = 0, gameActive = false, spiderTimer = null, roundTimer = null;
+const target = $('targetSpider'), arena = $('gameArena');
+function placeTarget(){
+  const maxX = Math.max(10, arena.clientWidth - 58);
+  const maxY = Math.max(10, arena.clientHeight - 58);
+  target.style.left = (8 + Math.random() * maxX) + 'px';
+  target.style.top = (8 + Math.random() * maxY) + 'px';
+}
+function spawnTarget(){
+  if(!gameActive) return;
+  placeTarget();
+  target.hidden = false;
+  clearTimeout(spiderTimer);
+  spiderTimer = setTimeout(() => {
+    target.hidden = true;
+    if(gameActive) setTimeout(spawnTarget, 220);
+  }, 1250);
+}
+$('startGame').addEventListener('click', () => {
+  caught = 0; gameActive = true;
+  $('caughtCount').textContent = '0';
+  $('gameIntro').hidden = true;
+  $('gameWon').hidden = true;
+  $('startGame').hidden = true;
+  $('gameHint').textContent = 'Quick! Tap each spider before it swings away.';
+  spawnTarget();
+});
+target.addEventListener('click', () => {
+  if(!gameActive) return;
+  caught++;
+  $('caughtCount').textContent = String(caught);
+  target.hidden = true;
+  clearTimeout(spiderTimer);
+  if(caught >= 10){
+    gameActive = false;
+    $('gameWon').hidden = false;
+    $('gameHint').textContent = 'You did it! Enter password 7373 for an early preview.';
+    $('password').disabled = false;
+    $('unlock').disabled = false;
+    $('passwordHint').textContent = 'Challenge complete — early access unlocked!';
+    $('password').focus();
+  } else {
+    spawnTarget();
+  }
+});
+
+tick();setInterval(tick,1000);
+function toast(msg){$('toast').textContent=msg;$('toast').style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>$('toast').style.display='none',2800);}
+
+// Build skyline silhouettes.
+for(let i=0;i<18;i++){const b=document.createElement('div');b.className='building';b.style.setProperty('--h',(70+Math.random()*30)+'%');$('city').appendChild(b);}
+
+// Floating web-like sparks and celebratory particles.
+const canvas=$('particles'),ctx=canvas.getContext('2d');let W,H,parts=[];
+function resize(){W=canvas.width=innerWidth;H=canvas.height=innerHeight;parts=Array.from({length:75},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2+0.5,v:Math.random()*.45+.1,a:Math.random()*6.28}));}
+addEventListener('resize',resize);resize();
+function draw(){ctx.clearRect(0,0,W,H);for(const p of parts){p.y-=p.v;p.x+=Math.sin(p.a+=.01)*.25;if(p.y<0)p.y=H;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=Math.random()>.5?'rgba(255,50,95,.7)':'rgba(90,170,255,.7)';ctx.shadowBlur=12;ctx.shadowColor='#ff1744';ctx.fill();}requestAnimationFrame(draw);}draw();
+function confettiBurst(){for(let i=0;i<90;i++){const el=document.createElement('i');el.textContent=['❤️','🕸️','✨','🕷️'][i%4];el.style.cssText=`position:fixed;z-index:20;left:${Math.random()*100}vw;top:-30px;font-style:normal;font-size:${14+Math.random()*18}px;transition:transform ${2+Math.random()*2}s linear,opacity 3s;`;document.body.appendChild(el);requestAnimationFrame(()=>{el.style.transform=`translate(${Math.random()*180-90}px,110vh) rotate(${Math.random()*720}deg)`;el.style.opacity=0;});setTimeout(()=>el.remove(),4500);}}
+
+// Uploaded background MP3. It plays softly after a visitor's first tap.
+const bgAudio = $('backgroundAudio');
+bgAudio.volume = 0.12;
+let musicOn = false;
+async function startMusic(){
+  try { await bgAudio.play(); musicOn = true; }
+  catch(e) { toast('Tap the music button once to enable audio.'); }
+}
+function stopMusic(){ bgAudio.pause(); musicOn=false; }
+
+// Both password preview and public midnight release show the entrance video.
+// Only password preview gets a skip button; public midnight playback is compulsory.
+let entranceMode = 'public';
+let entranceEndedHandler = null;
+function finishEntrance(skipped=false){
+  const video = $('entranceVideo');
+  video.pause();
+  video.classList.add('hidden');
+  video.removeAttribute('src');
+  video.load();
+  $('skipEntrance').style.display='none';
+  $('cakeScene').style.display='flex';
+  $('cakeScene').classList.remove('hidden');
+  $('cakeScene').scrollIntoView({behavior:'smooth'});
+  toast('Spider-Man has brought the birthday cake! 🎂');
+  if(skipped){ startMusic(); toast('Video skipped. Enjoy the birthday surprise!'); }
+  else { setTimeout(() => { startMusic(); }, 120000); }
+}
+async function playEntranceVideo(preview=false){
+  entranceMode = preview ? 'preview' : 'public';
+  stopMusic();
+  const video = $('entranceVideo');
+  video.src = 'entrance.mp4';
+  video.classList.remove('hidden');
+  video.controls = false;
+  video.muted = false;
+  video.setAttribute('playsinline','');
+  video.style.cssText='position:fixed;inset:0;width:100%;height:100%;object-fit:contain;background:#000;z-index:30;';
+  $('skipEntrance').style.display = preview ? 'block' : 'none';
+  $('skipEntrance').onclick = () => { if(entranceMode === 'preview') finishEntrance(true); };
+  video.onended = () => finishEntrance(false);
+  try {
+    await video.play();
+  } catch(e) {
+    // Autoplay with sound can be blocked by mobile browsers for the midnight timer.
+    // Keep public playback compulsory; a tap starts it. Preview password entry is a user gesture.
+    toast('Tap the screen once to start the entrance video with sound.');
+    const resume = async () => {
+      try { await video.play(); video.removeEventListener('click', resume); }
+      catch(err) { toast('Tap once more to start the entrance video.'); }
+    };
+    video.addEventListener('click', resume);
+  }
+}
+
+// Original countdown callback: video will play on automatic midnight release.
+const originalReveal = reveal;
+reveal = function(preview=false){
+  if (entranceStarted) return;
+  entranceStarted = true;
+  originalReveal(preview);
+  playEntranceVideo(preview);
+};
+
+
+
+$('startMission')?.addEventListener('click',()=>{
+ $('startMission').textContent='MISSION ACCEPTED! 🕷️';$('startMission').disabled=true;
+ toast('Your birthday mission has begun!');
+ $('starAndName').scrollIntoView({behavior:'smooth'});
+});
+const starfield=$('starfield');
+if(starfield){for(let i=0;i<48;i++){const st=document.createElement('i');st.className='star-dot';st.style.left=(Math.random()*100)+'%';st.style.top=(Math.random()*100)+'%';st.style.animationDelay=(Math.random()*2)+'s';starfield.appendChild(st);}}
+const openGift=()=>{$('giftBox').classList.add('open');$('giftMessage').classList.add('show');confettiBurst();};
+$('giftBox')?.addEventListener('click',openGift);
+$('giftBox')?.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openGift();}});
+let webShots=0;const webWishes=['You deserve endless happiness! ❤️','Keep shining, Mohana Lakshmi! ✨','May your dreams come true! 🌟','A friend is cheering for you! 🕷️','Have the most wonderful birthday! 🎂'];
+const shootWeb=(e)=>{
+ webShots++;const t=$('webTarget');t.classList.remove('hit');void t.offsetWidth;t.classList.add('hit');
+ const r=t.getBoundingClientRect();const x=e?.clientX??r.left+r.width/2;const y=e?.clientY??r.top+r.height/2;
+ const shot=document.createElement('span');shot.className='web-shot';shot.textContent='🕸️';shot.style.left=x+'px';shot.style.top=y+'px';
+ shot.style.setProperty('--dx',(r.left+r.width/2-x)+'px');shot.style.setProperty('--dy',(r.top+r.height/2-y)+'px');document.body.appendChild(shot);setTimeout(()=>shot.remove(),550);
+ $('webWish').textContent='WEB SHOTS: '+webShots+' — '+webWishes[(webShots-1)%webWishes.length];if(webShots%3===0)confettiBurst();
+};
+$('webTarget')?.addEventListener('click',shootWeb);
+$('webTarget')?.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();shootWeb(e);}});
+
+$('openLetter').addEventListener('click',()=>{
+  $('friendLetter').classList.add('open');
+  $('openLetter').textContent='A LETTER FROM VIGNESH ❤️';
+  confettiBurst();
+});
+$('fireworksBtn').addEventListener('click',()=>{
+  const scene=$('final');
+  scene.classList.add('fireworks');
+  for(let i=0;i<9;i++){
+    const spark=document.createElement('span');
+    spark.className='firework';
+    spark.style.left=(8+Math.random()*84)+'%';
+    spark.style.top=(12+Math.random()*60)+'%';
+    spark.style.animationDelay=(Math.random()*.5)+'s';
+    scene.appendChild(spark);
+    setTimeout(()=>spark.remove(),2200);
+  }
+  $('fireworksMessage').textContent='THE WHOLE CITY CELEBRATES YOU, MOHANA LAKSHMI! ❤️';
+  confettiBurst();
+});
+
+$('cutCake').addEventListener('click',()=>{
+  document.querySelector('.cake-stage').classList.add('cake-cut');
+  $('cakeHalves').classList.add('split');
+  document.querySelectorAll('.candle').forEach(c=>{c.textContent='🔥';c.style.filter='drop-shadow(0 0 9px #ffb000)';});
+  $('cakeMessage').style.display='block';
+  $('cutCake').disabled=true;
+  $('cutCake').textContent='CAKE CUT! HAPPY BIRTHDAY ❤️';
+  confettiBurst();
+  toast('A huge birthday celebration for you! 🕷️🎉');
+});
+
+// The visitor explicitly starts background music using the Play Music button.
+// Mobile browsers require this direct user gesture before audio playback is allowed.
+$('musicBtn').addEventListener('click', async () => {
+  if (entranceStarted) return;
+  await startMusic();
+  if (musicOn) {
+    $('musicBtn').textContent = '♫ MUSIC PLAYING';
+    $('musicBtn').setAttribute('aria-label','Background music is playing');
+  }
+});
+</script>
+</body>
+</html>
